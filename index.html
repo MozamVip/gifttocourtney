@@ -110,25 +110,95 @@
             50% { transform: translateY(-10px); }
         }
         
+        /* Enhanced gift opening animations */
         .gift-opening {
-            animation: giftOpen 1.5s ease-out forwards;
+            animation: spectacularOpen 2s ease-out forwards;
         }
         
-        @keyframes giftOpen {
-            0% { transform: scale(1) rotate(0deg); }
-            25% { transform: scale(1.1) rotate(-5deg); }
-            50% { transform: scale(1.2) rotate(5deg); }
-            75% { transform: scale(1.3) rotate(-3deg); }
-            100% { transform: scale(1.4) rotate(0deg); opacity: 0; }
+        @keyframes spectacularOpen {
+            0% { 
+                transform: scale(1) rotate(0deg);
+                filter: brightness(1);
+            }
+            25% { 
+                transform: scale(1.2) rotate(-10deg);
+                filter: brightness(1.5);
+            }
+            50% { 
+                transform: scale(1.4) rotate(10deg);
+                filter: brightness(2);
+            }
+            75% { 
+                transform: scale(1.6) rotate(-5deg);
+                filter: brightness(3);
+            }
+            100% { 
+                transform: scale(2) rotate(0deg);
+                opacity: 0;
+                filter: brightness(5);
+            }
         }
         
         .gift-contents {
-            animation: giftReveal 1s ease-out 1.5s both;
+            animation: magicalReveal 1.5s ease-out 2s both;
         }
         
-        @keyframes giftReveal {
-            0% { transform: scale(0) rotate(180deg); opacity: 0; }
-            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        @keyframes magicalReveal {
+            0% { 
+                transform: scale(0) rotate(360deg);
+                opacity: 0;
+                filter: blur(10px);
+            }
+            50% {
+                transform: scale(1.2) rotate(180deg);
+                opacity: 0.7;
+                filter: blur(5px);
+            }
+            100% { 
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+                filter: blur(0px);
+            }
+        }
+        
+        .gift-item {
+            animation: itemFloat 0.8s ease-out both;
+        }
+        
+        .gift-item:nth-child(1) { animation-delay: 2.5s; }
+        .gift-item:nth-child(2) { animation-delay: 2.8s; }
+        .gift-item:nth-child(3) { animation-delay: 3.1s; }
+        .gift-item:nth-child(4) { animation-delay: 3.4s; }
+        .gift-item:nth-child(5) { animation-delay: 3.7s; }
+        
+        @keyframes itemFloat {
+            0% {
+                transform: translateY(50px) scale(0);
+                opacity: 0;
+            }
+            60% {
+                transform: translateY(-10px) scale(1.1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .romantic-sparkle {
+            animation: sparkleRomance 3s ease-in-out infinite;
+        }
+        
+        @keyframes sparkleRomance {
+            0%, 100% { 
+                transform: scale(1) rotate(0deg);
+                opacity: 0.7;
+            }
+            50% { 
+                transform: scale(1.3) rotate(180deg);
+                opacity: 1;
+            }
         }
         
         .confetti {
@@ -520,58 +590,47 @@
             </div>
         </div>
 
-        <!-- 7-Day Countdown -->
-        <div id="countdown-page" class="text-center max-w-2xl w-full hidden">
+        <!-- Final Puzzle -->
+        <div id="puzzle-page" class="text-center max-w-2xl w-full hidden">
             <div class="glass-card rounded-3xl p-8 romantic-glow">
-                <i class="fas fa-hourglass-half text-5xl text-pink-300 mb-6"></i>
+                <i class="fas fa-puzzle-piece text-5xl text-pink-300 mb-6"></i>
                 <h2 class="text-4xl font-bold dancing-script text-white mb-6">
-                    The Enchanted Wait ⏳
+                    The Final Riddle 🧩
                 </h2>
                 
                 <!-- Compliment Box -->
                 <div class="compliment-box rounded-2xl p-4 mb-6">
                     <p class="text-pink-100 text-lg dancing-script">
-                        "You're worth every second of this wait, beautiful 💎 
-                        <br>Good things come to those who wait, and you deserve the best 👑"
+                        "Your intelligence amazes me every day, gorgeous 🧠✨ 
+                        <br>I know you'll solve this perfectly, just like everything else 🌟"
                     </p>
                 </div>
                 
                 <div class="story-text">
                     <p class="text-white">
-                        <span class="text-pink-300">Chapter 5: The Waiting Spell</span><br>
-                        As the memory crystals align perfectly, they cast a powerful enchantment. The Oracle nods knowingly and speaks: "Your gift awaits in a magical chest, but patience is the final key. Seven sunrises and sunsets must pass before the chest will open. This is the way of true magic..." The countdown begins as sparkles dance around you.
+                        <span class="text-pink-300">Chapter 5: The Final Test</span><br>
+                        The memory crystals merge into one brilliant light, and suddenly an ancient riddle appears before you. The Oracle's voice whispers: "One final challenge remains, dear Courtney. Answer this riddle, and the greatest treasure shall be yours. The answer lies within you..."
                     </p>
                 </div>
                 
-                <p class="text-white text-lg mb-8">
-                    Return when the mystical timer reaches zero to claim your enchanted gift from Kelechi 💕
-                </p>
-                
-                <div id="main-countdown" class="grid grid-cols-4 gap-4 mb-8">
-                    <div class="countdown-digit rounded-2xl p-4 text-center">
-                        <div id="days" class="text-3xl font-bold text-white">7</div>
-                        <div class="text-sm text-pink-100">DAYS</div>
-                    </div>
-                    <div class="countdown-digit rounded-2xl p-4 text-center">
-                        <div id="hours" class="text-3xl font-bold text-white">00</div>
-                        <div class="text-sm text-pink-100">HOURS</div>
-                    </div>
-                    <div class="countdown-digit rounded-2xl p-4 text-center">
-                        <div id="minutes" class="text-3xl font-bold text-white">00</div>
-                        <div class="text-sm text-pink-100">MINUTES</div>
-                    </div>
-                    <div class="countdown-digit rounded-2xl p-4 text-center">
-                        <div id="seconds" class="text-3xl font-bold text-white">00</div>
-                        <div class="text-sm text-pink-100">SECONDS</div>
-                    </div>
+                <div class="bg-gradient-to-r from-purple-500/20 to-pink-500/20 rounded-2xl p-6 mb-8 border-2 border-pink-300/50">
+                    <p class="text-white text-xl leading-relaxed dancing-script">
+                        "No longer a child, not yet twenty,<br>
+                        Young and radiant, heart full of plenty.<br>
+                        Two nines combined will show who you are,<br>
+                        Enter the number and unlock the gift box."
+                    </p>
                 </div>
                 
-                <div class="text-pink-200 text-sm mb-4">
-                    💡 Bookmark this enchanted page and return when the spell completes!
+                <input type="number" id="puzzle-answer" placeholder="Enter your answer..." class="w-32 px-4 py-3 rounded-lg text-center text-2xl font-bold bg-white/20 text-white placeholder-pink-200 border-2 border-pink-300 focus:border-pink-500 focus:outline-none mb-4">
+                <div id="puzzle-error" class="text-pink-200 mb-4 dancing-script text-lg hidden">
+                    <i class="fas fa-heart-broken"></i> Think deeper, beautiful... the answer is within you ✨
                 </div>
-                
-                <div class="text-pink-300 dancing-script text-lg">
-                    "Good things come to those who wait..." - Kelechi 💕
+                <div class="mb-6">
+                    <button onclick="solvePuzzle()" class="bg-gradient-to-r from-purple-400 to-pink-400 text-white px-8 py-4 rounded-full text-lg font-semibold hover:from-purple-500 hover:to-pink-500 transform hover:scale-105 transition-all duration-300">
+                        <i class="fas fa-key mr-2"></i>
+                        Unlock the Treasure
+                    </button>
                 </div>
             </div>
         </div>
@@ -609,12 +668,11 @@
         </div>
 
         <!-- Final Gift Reveal -->
-        <div id="final-gift-page" class="text-center max-w-lg w-full hidden">
+        <div id="final-gift-page" class="text-center max-w-2xl w-full hidden">
             <div class="glass-card rounded-3xl p-8 romantic-glow">
                 <div id="gift-contents">
-                    <i class="fas fa-trophy text-6xl text-yellow-400 mb-6 pulse-heart gift-contents"></i>
-                    <h2 class="text-4xl font-bold dancing-script text-white mb-6 gift-contents">
-                        🎉 Congratulations Courtney! 🎉
+                    <h2 class="text-5xl font-bold dancing-script text-white mb-8 gift-contents">
+                        🎉 Congratulations, Courtney! 🎉
                     </h2>
                     
                     <!-- Compliment Box -->
@@ -625,31 +683,73 @@
                         </p>
                     </div>
                     
-                    <div class="story-text gift-contents">
-                        <p class="text-white">
-                            <span class="text-pink-300">Chapter 7: The Grand Finale</span><br>
-                            As the chest opens, golden light fills the entire realm! The Oracle smiles as your ultimate reward is revealed. This isn't just a gift - it's a symbol of how special you are to someone who cares deeply about you.
+                    <div class="story-text gift-contents mb-6">
+                        <p class="text-white text-lg">
+                            <span class="text-pink-300 text-xl">Chapter 7: The Grand Finale</span><br>
+                            You've solved the mystery and unlocked your treasure.<br><br>
+                            But this isn't just a gift… it's a journey.<br>
+                            Inside the box waiting for you, you'll find:
                         </p>
                     </div>
                     
-                    <p class="text-white text-xl mb-8 gift-contents">
-                        You've won a <span class="text-yellow-400 font-bold text-2xl">**********</span> 
-                        <br>***** 💕
-                    </p>
+                    <!-- Gift Items -->
+                    <div class="space-y-4 mb-8">
+                        <div class="gift-item bg-gradient-to-r from-yellow-400/20 to-orange-400/20 rounded-2xl p-4 border-2 border-yellow-300/50">
+                            <div class="flex items-center justify-center space-x-4">
+                                <i class="fas fa-clock text-3xl text-yellow-400 romantic-sparkle"></i>
+                                <p class="text-white text-lg">
+                                    <span class="font-bold text-yellow-300">A timeless botega piece</span><br>
+                                    <span class="text-sm text-yellow-100">to remind you of every moment</span>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="gift-item bg-gradient-to-r from-green-400/20 to-emerald-400/20 rounded-2xl p-4 border-2 border-green-300/50">
+                            <div class="flex items-center justify-center space-x-4">
+                                <i class="fas fa-shopping-bag text-3xl text-green-400 romantic-sparkle"></i>
+                                <p class="text-white text-lg">
+                                    <span class="font-bold text-green-300">A shopping voucher</span><br>
+                                    <span class="text-sm text-green-100">because you deserve everything beautiful</span>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="gift-item bg-gradient-to-r from-blue-400/20 to-cyan-400/20 rounded-2xl p-4 border-2 border-blue-300/50">
+                            <div class="flex items-center justify-center space-x-4">
+                                <i class="fas fa-map-marked-alt text-3xl text-blue-400 romantic-sparkle"></i>
+                                <p class="text-white text-lg">
+                                    <span class="font-bold text-blue-300">A travel starter</span><br>
+                                    <span class="text-sm text-blue-100">because your adventures are only just beginning</span>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="gift-item bg-gradient-to-r from-pink-400/20 to-rose-400/20 rounded-2xl p-4 border-2 border-pink-300/50">
+                            <div class="flex items-center justify-center space-x-4">
+                                <i class="fas fa-heart text-3xl text-pink-400 romantic-sparkle"></i>
+                                <p class="text-white text-lg">
+                                    <span class="font-bold text-pink-300">A message</span><br>
+                                    <span class="text-sm text-pink-100">straight from my heart to you</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
                     
-                    <div class="mb-8 gift-contents">
-                        <i class="fas fa-credit-card text-5xl text-green-400 mb-4"></i>
-                        <p class="text-green-300 dancing-script text-lg">
-                            Your gift is ready to be claimed
+                    <div class="gift-item bg-gradient-to-r from-purple-500/20 to-pink-500/20 rounded-2xl p-6 border-2 border-purple-300/50 mb-8">
+                        <p class="text-white text-xl dancing-script">
+                            <i class="fas fa-sparkles text-purple-300 mr-2"></i>
+                            This is just the beginning of something special…
+                            <i class="fas fa-sparkles text-purple-300 ml-2"></i>
                         </p>
                     </div>
                     
-                    <button onclick="claimGift()" class="bg-gradient-to-r from-green-400 to-emerald-500 text-white px-8 py-4 rounded-full text-xl font-semibold hover:from-green-500 hover:to-emerald-600 transform hover:scale-105 transition-all duration-300 romantic-glow gift-contents">
-                        <i class="fas fa-gift mr-2"></i>
-                        Claim Your *****
+                    <button onclick="claimGift()" class="gift-item bg-gradient-to-r from-pink-500 to-rose-500 text-white px-10 py-5 rounded-full text-xl font-bold hover:from-pink-600 hover:to-rose-600 transform hover:scale-105 transition-all duration-300 romantic-glow">
+                        <i class="fas fa-gift mr-3"></i>
+                        Claim Your Special Treasure
+                        <i class="fas fa-heart ml-3"></i>
                     </button>
                     
-                    <p class="text-pink-200 text-sm mt-6 dancing-script gift-contents">
+                    <p class="text-pink-200 text-lg mt-8 dancing-script gift-contents">
                         With all my love, from Kelechi 💕✨
                     </p>
                 </div>
@@ -658,16 +758,15 @@
     </div>
 
     <script>
-        let countdownInterval;
         let gameAnswers = {q1: null, q2: null, q3: null, q4: null};
         let answersGiven = 0;
         let selectedNumber = null;
-        
+
         function showVerification() {
             document.getElementById('landing-page').classList.add('hidden');
             document.getElementById('verification-page').classList.remove('hidden');
         }
-        
+
         function verifyYear() {
             const year = document.getElementById('birth-year').value;
             const errorMessage = document.getElementById('error-message');
@@ -683,159 +782,118 @@
                 }, 3000);
             }
         }
-        
+
         function selectNumber(element, number) {
-            // Remove selection from all numbers
             document.querySelectorAll('.number-option').forEach(option => {
                 option.classList.remove('selected');
             });
             
-            // Select this number
             element.classList.add('selected');
             selectedNumber = number;
             
-            // Show continue button
             setTimeout(() => {
                 document.getElementById('number-result').classList.remove('hidden');
             }, 1000);
         }
-        
+
         function showGame() {
             document.getElementById('number-page').classList.add('hidden');
             document.getElementById('game-page').classList.remove('hidden');
         }
-        
+
         function selectAnswer(element, question, isCorrect) {
-            // Remove selection from all options in this question
             const questionDiv = element.parentElement;
             questionDiv.querySelectorAll('.game-option').forEach(option => {
                 option.classList.remove('selected');
             });
             
-            // Select this option
             element.classList.add('selected');
             
-            // Track answer
             if (gameAnswers[question] === null) {
                 answersGiven++;
             }
             gameAnswers[question] = isCorrect;
             
-            // Check if all questions answered
             if (answersGiven === 4) {
                 setTimeout(() => {
                     document.getElementById('game-result').classList.remove('hidden');
                 }, 1000);
             }
         }
-        
-        function completeGame() {
-            // Automatically start countdown regardless of answers
-            document.getElementById('game-page').classList.add('hidden');
-            startCountdown();
-        }
-        
-        function startCountdown() {
-            // Set end date 7 days from now
-            const endDate = new Date();
-            endDate.setDate(endDate.getDate() + 7);
-            
-            // Store in localStorage
-            localStorage.setItem('giftCountdownEnd', endDate.getTime());
-            
-            document.getElementById('countdown-page').classList.remove('hidden');
-            
-            updateCountdown();
-            countdownInterval = setInterval(updateCountdown, 1000);
-        }
-        
-        function updateCountdown() {
-            const endTime = localStorage.getItem('giftCountdownEnd');
-            if (!endTime) return;
-            
-            const now = new Date().getTime();
-            const timeLeft = parseInt(endTime) - now;
-            
-            if (timeLeft <= 0) {
-                // Countdown finished!
-                clearInterval(countdownInterval);
-                document.getElementById('countdown-page').classList.add('hidden');
-                document.getElementById('gift-ready-page').classList.remove('hidden');
-                return;
-            }
-            
-            const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
-            
-            document.getElementById('days').textContent = days.toString().padStart(2, '0');
-            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
-            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
-            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
-        }
-        
+
         function openGiftBox() {
             const giftBox = document.getElementById('gift-box-final');
             giftBox.classList.add('gift-opening');
             
             createConfetti();
             
-            // Show final gift after animation
             setTimeout(() => {
                 document.getElementById('gift-ready-page').classList.add('hidden');
                 document.getElementById('final-gift-page').classList.remove('hidden');
-            }, 1500);
+            }, 2000);
         }
-        
-        function createConfetti() {
-            const colors = ['#ff6b6b', '#ffa8a8', '#ffcc5c', '#96ceb4', '#dda0dd', '#87ceeb', '#98fb98'];
+
+        function completeGame() {
+            document.getElementById('game-page').classList.add('hidden');
+            document.getElementById('puzzle-page').classList.remove('hidden');
+        }
+
+        function solvePuzzle() {
+            const answer = document.getElementById('puzzle-answer').value;
+            const errorMessage = document.getElementById('puzzle-error');
             
-            for (let i = 0; i < 100; i++) {
+            if (answer === '18') {
+                document.getElementById('puzzle-page').classList.add('hidden');
+                document.getElementById('gift-ready-page').classList.remove('hidden');
+            } else {
+                errorMessage.classList.remove('hidden');
+                document.getElementById('puzzle-answer').value = '';
+                setTimeout(() => {
+                    errorMessage.classList.add('hidden');
+                }, 4000);
+            }
+        }
+
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#ffa8a8', '#ffcc5c', '#96ceb4', '#dda0dd', '#87ceeb', '#98fb98', '#ffd700', '#ff69b4'];
+            
+            for (let i = 0; i < 150; i++) {
                 setTimeout(() => {
                     const confetti = document.createElement('div');
                     confetti.classList.add('confetti');
                     confetti.style.left = Math.random() * 100 + '%';
                     confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-                    confetti.style.animation = `confetti-fall ${Math.random() * 3 + 2}s linear forwards`;
+                    confetti.style.animation = `confetti-fall ${Math.random() * 4 + 3}s linear forwards`;
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0%';
                     document.body.appendChild(confetti);
                     
                     setTimeout(() => {
                         confetti.remove();
-                    }, 5000);
-                }, i * 50);
+                    }, 7000);
+                }, i * 30);
             }
         }
-        
+
         function claimGift() {
-            // You can link this to wherever you want the claim process to go
-            alert('🎉 Congratulations gorgeous! Your ****** gift claim has been initiated! Kelechi will contact you with the details soon! You deserve this and so much more! 💕✨');
+            alert('🎉 Congratulations gorgeous! Your special treasure box is ready to be claimed! Kelechi will contact you with all the beautiful details soon! You deserve this and so much more! This is just the beginning of something truly special! 💕✨');
         }
-        
-        // Check if there's an ongoing countdown when page loads
-        window.addEventListener('load', () => {
-            const endTime = localStorage.getItem('giftCountdownEnd');
-            if (endTime) {
-                const now = new Date().getTime();
-                const timeLeft = parseInt(endTime) - now;
-                
-                if (timeLeft <= 0) {
-                    // Show gift ready page
-                    document.getElementById('landing-page').classList.add('hidden');
-                    document.getElementById('gift-ready-page').classList.remove('hidden');
-                } else {
-                    // Show countdown page
-                    document.getElementById('landing-page').classList.add('hidden');
-                    document.getElementById('countdown-page').classList.remove('hidden');
-                    updateCountdown();
-                    countdownInterval = setInterval(updateCountdown, 1000);
-                }
+
+        // Add event listeners for Enter key
+        document.getElementById('birth-year').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                verifyYear();
             }
         });
-        
-        // Allow Enter key to submit forms
-        document.getElementById('birth-year').addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') verifyYear();
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const puzzleInput = document.getElementById('puzzle-answer');
+            if (puzzleInput) {
+                puzzleInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        solvePuzzle();
+                    }
+                });
+            }
         });
     </script>
 </body>
